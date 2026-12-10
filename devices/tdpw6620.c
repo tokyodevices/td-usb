@@ -60,9 +60,8 @@ static void check_result(td_context_t *context)
                     result < sizeof(messages) / sizeof(messages[0]) ? messages[result] : "Unknown command result.");
 }
 
-static int set(void *opaque)
+static int set(td_context_t *context)
 {
-    td_context_t *context = opaque;
     if (context->c == 0) throw_exception(EXITCODE_INVALID_OPTION, "No register specified.");
     for (int i = 0; i < context->c; ++i) {
         char *name = context->v[i], *number = strchr(name, '=');
@@ -88,9 +87,8 @@ static int set(void *opaque)
     return 0;
 }
 
-static int get(void *opaque)
+static int get(td_context_t *context)
 {
-    td_context_t *context = opaque;
     if (context->format != FORMAT_RAW && context->format != FORMAT_SIMPLE)
         throw_exception(EXITCODE_INVALID_FORMAT, ERROR_MSG_INVALID_FORMAT);
     if (context->c == 0) { context->c = 1; context->v[0] = "IOUT_MA"; }
@@ -107,9 +105,8 @@ static int get(void *opaque)
     return 0;
 }
 
-static int save(void *opaque)
+static int save(td_context_t *context)
 {
-    td_context_t *context = opaque;
     uint8_t report[MAX_REPORT_LENGTH + 1] = {0, OUTPACKET_SAVE, 0x50};
     const uint8_t expected[] = {INPACKET_ACK, OUTPACKET_SAVE};
     if (TdHidSetReport(context->handle, report, sizeof(report), USB_HID_REPORT_TYPE_OUTPUT))

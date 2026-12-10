@@ -99,7 +99,7 @@ static td_context_t new_context(void)
     return context;
 }
 
-static void invoke(td_context_t* context, int (*operation)(void*), const char* expected, int error)
+static void invoke(td_context_t* context, int (*operation)(td_context_t*), const char* expected, int error)
 {
     FILE* capture = tmpfile();
     assert(capture != NULL);

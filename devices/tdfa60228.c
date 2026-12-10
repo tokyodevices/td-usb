@@ -135,9 +135,8 @@ static void print_values(td_context_t* context, const uint16_t* addresses, const
     fflush(stdout);
 }
 
-static int get(void* opaque)
+static int get(td_context_t* context)
 {
-    td_context_t* context = (td_context_t*)opaque;
     uint16_t addresses[TD_CONTEXT_MAX_ARG_COUNT];
     uint32_t values[TD_CONTEXT_MAX_ARG_COUNT];
     validate_format(context);
@@ -154,9 +153,8 @@ static int get(void* opaque)
     return 0;
 }
 
-static int set(void* opaque)
+static int set(td_context_t* context)
 {
-    td_context_t* context = (td_context_t*)opaque;
     uint16_t addresses[TD_CONTEXT_MAX_ARG_COUNT];
     uint32_t values[TD_CONTEXT_MAX_ARG_COUNT];
     if (context->c <= 0 || context->c > TD_CONTEXT_MAX_ARG_COUNT)
@@ -196,9 +194,8 @@ static int set(void* opaque)
     return 0;
 }
 
-static int listen(void* opaque)
+static int listen(td_context_t* context)
 {
-    td_context_t* context = (td_context_t*)opaque;
     uint16_t addresses[TD_CONTEXT_MAX_ARG_COUNT];
     uint32_t values[TD_CONTEXT_MAX_ARG_COUNT];
     uint16_t samples[CHANNEL_COUNT];
@@ -229,8 +226,8 @@ static int listen(void* opaque)
     return 0;
 }
 
-static int save(void* context) { return tddev2_save_to_flash((td_context_t*)context); }
-static int destroy(void* context) { return tddev2_destroy_firmware((td_context_t*)context); }
+static int save(td_context_t* context) { return tddev2_save_to_flash(context); }
+static int destroy(td_context_t* context) { return tddev2_destroy_firmware(context); }
 
 static td_device_t* export_type(void)
 {

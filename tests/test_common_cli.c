@@ -21,9 +21,8 @@ static void test_exit(int code) { exit_code = code; longjmp(exited, 1); }
 static void test_immediate_exit(int code) { immediate_exit = 1; test_exit(code); }
 static void *test_malloc(size_t size) { return fail_allocation ? NULL : malloc(size); }
 
-static int operation(void *parameter)
+static int operation(td_context_t *ctx)
 {
-    td_context_t *ctx = parameter;
     calls++;
     last_format = ctx->format;
     last_skip = ctx->skip;
